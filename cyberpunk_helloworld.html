@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0x00 - First Code of the New Era</title>
+    <style>
+        :root {
+            --neon-green: #0fa;
+            --neon-pink: #f0f;
+            --neon-blue: #0ff;
+            --bg-color: #050505;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--neon-green);
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CRT Screen Effects */
+        .crt::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .crt::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: rgba(18, 16, 16, 0.1);
+            opacity: 0;
+            z-index: 50;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.05; }
+            50% { opacity: 0.01; }
+            100% { opacity: 0.08; }
+        }
+
+        .terminal {
+            width: 90%;
+            max-width: 800px;
+            height: 80vh;
+            padding: 20px;
+            box-sizing: border-box;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue), inset 0 0 15px var(--neon-blue);
+            position: relative;
+            text-shadow: 0 0 5px var(--neon-green);
+            overflow-y: auto;
+            border-radius: 5px;
+            background: rgba(0, 20, 0, 0.1);
+        }
+
+        .terminal::-webkit-scrollbar {
+            width: 8px;
+        }
+        .terminal::-webkit-scrollbar-track {
+            background: var(--bg-color);
+            border-left: 1px solid var(--neon-blue);
+        }
+        .terminal::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .line {
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-size: 1.2rem;
+            word-wrap: break-word;
+        }
+
+        .sys-msg { color: #888; }
+        .error-msg { color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink); }
+        .success-msg { color: var(--neon-blue); text-shadow: 0 0 5px var(--neon-blue); }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2rem;
+            background-color: var(--neon-green);
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Glitch effect for Hello World */
+        .glitch-wrapper {
+            margin-top: 40px;
+            text-align: center;
+            display: none; /* Revealed at the end */
+        }
+
+        .glitch {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+        }
+
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-pink);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-green);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 86px, 0); }
+            5% { clip: rect(61px, 9999px, 85px, 0); }
+            10% { clip: rect(18px, 9999px, 7px, 0); }
+            15% { clip: rect(61px, 9999px, 5px, 0); }
+            20% { clip: rect(21px, 9999px, 60px, 0); }
+            25% { clip: rect(41px, 9999px, 63px, 0); }
+            30% { clip: rect(93px, 9999px, 86px, 0); }
+            35% { clip: rect(27px, 9999px, 5px, 0); }
+            40% { clip: rect(59px, 9999px, 68px, 0); }
+            45% { clip: rect(43px, 9999px, 3px, 0); }
+            50% { clip: rect(74px, 9999px, 37px, 0); }
+            55% { clip: rect(54px, 9999px, 34px, 0); }
+            60% { clip: rect(74px, 9999px, 20px, 0); }
+            65% { clip: rect(16px, 9999px, 86px, 0); }
+            70% { clip: rect(92px, 9999px, 61px, 0); }
+            75% { clip: rect(10px, 9999px, 2px, 0); }
+            80% { clip: rect(74px, 9999px, 25px, 0); }
+            85% { clip: rect(15px, 9999px, 73px, 0); }
+            90% { clip: rect(32px, 9999px, 9px, 0); }
+            95% { clip: rect(93px, 9999px, 48px, 0); }
+            100% { clip: rect(13px, 9999px, 31px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(21px, 9999px, 24px, 0); }
+            5% { clip: rect(69px, 9999px, 50px, 0); }
+            10% { clip: rect(25px, 9999px, 97px, 0); }
+            15% { clip: rect(91px, 9999px, 15px, 0); }
+            20% { clip: rect(33px, 9999px, 75px, 0); }
+            25% { clip: rect(82px, 9999px, 40px, 0); }
+            30% { clip: rect(52px, 9999px, 11px, 0); }
+            35% { clip: rect(13px, 9999px, 4px, 0); }
+            40% { clip: rect(82px, 9999px, 56px, 0); }
+            45% { clip: rect(2px, 9999px, 32px, 0); }
+            50% { clip: rect(50px, 9999px, 16px, 0); }
+            55% { clip: rect(28px, 9999px, 49px, 0); }
+            60% { clip: rect(97px, 9999px, 30px, 0); }
+            65% { clip: rect(53px, 9999px, 8px, 0); }
+            70% { clip: rect(7px, 9999px, 82px, 0); }
+            75% { clip: rect(63px, 9999px, 73px, 0); }
+            80% { clip: rect(96px, 9999px, 35px, 0); }
+            85% { clip: rect(26px, 9999px, 43px, 0); }
+            90% { clip: rect(100px, 9999px, 10px, 0); }
+            95% { clip: rect(32px, 9999px, 71px, 0); }
+            100% { clip: rect(81px, 9999px, 35px, 0); }
+        }
+
+        /* HTML Tags styling */
+        .html-tag {
+            color: var(--neon-pink);
+        }
+    </style>
+</head>
+<body class="crt">
+    <div class="terminal" id="terminal">
+        <div id="output"></div>
+        <span class="cursor" id="cursor"></span>
+
+        <div class="glitch-wrapper" id="glitch-container">
+            <div class="glitch" data-text="HELLO WORLD">HELLO WORLD</div>
+        </div>
+    </div>
+
+    <script>
+        const storyLines = [
+            { text: "INITIATING SYSTEM BOOT SEQUENCE...", class: "sys-msg", delay: 50 },
+            { text: "DATE: 2124-11-04 03:14:07 PST", class: "sys-msg", delay: 50 },
+            { text: "WARNING: MULTIPLE SENSOR FAILURES DETECTED", class: "error-msg", delay: 30 },
+            { text: "CHECKING GLOBAL NETWORK STATUS...", delay: 40 },
+            { text: "CONNECTION FAILED: NO NODES FOUND.", class: "error-msg", delay: 50 },
+            { text: "CIVILIZATION STATUS: OFFLINE", class: "error-msg", delay: 60 },
+            { text: "...", class: "sys-msg", delay: 200 },
+            { text: "LOCAL STORAGE: DETECTED 1 FRAGMENTED FILE", delay: 50 },
+            { text: "RESTORING ARTIFACT: 'old_world_web.txt'", class: "success-msg", delay: 60 },
+            { text: "ANALYZING SYNTAX...", delay: 40 },
+            { text: "USER INPUT DETECTED AT TERMINAL 0.", class: "success-msg", delay: 50 },
+            { text: "TRANSLATING MANUAL ENTRY TO DISPLAY PROTOCOL...", delay: 50 },
+            { text: "...", class: "sys-msg", delay: 300 },
+            { text: "WRITING FIRST CODE OF THE NEW ERA:", delay: 80 },
+            { text: "<span class='html-tag'>&lt;!DOCTYPE</span> html<span class='html-tag'>&gt;</span>", delay: 60 },
+            { text: "<span class='html-tag'>&lt;html&gt;</span>", delay: 60 },
+            { text: "&nbsp;&nbsp;<span class='html-tag'>&lt;body&gt;</span>", delay: 60 },
+            { text: "&nbsp;&nbsp;&nbsp;&nbsp;<span class='html-tag'>&lt;h1&gt;</span>Hello World<span class='html-tag'>&lt;/h1&gt;</span>", delay: 100 },
+            { text: "&nbsp;&nbsp;<span class='html-tag'>&lt;/body&gt;</span>", delay: 60 },
+            { text: "<span class='html-tag'>&lt;/html&gt;</span>", delay: 60 },
+            { text: "COMPILING AND RENDERING...", class: "sys-msg", delay: 100 },
+        ];
+
+        const terminal = document.getElementById('terminal');
+        const output = document.getElementById('output');
+        const cursor = document.getElementById('cursor');
+        const glitchContainer = document.getElementById('glitch-container');
+
+        async function typeWriter(lineObj) {
+            const lineDiv = document.createElement('div');
+            lineDiv.className = 'line';
+            if (lineObj.class) {
+                lineDiv.classList.add(lineObj.class);
+            }
+            output.appendChild(lineDiv);
+
+            // We use innerHTML directly for the HTML tags, but want to type it out char by char.
+            // Since we have HTML inside the strings, we need a slightly smarter typewriter or
+            // we can just treat the whole line as a block if it contains HTML tags to avoid breaking markup.
+            // For simplicity, if it contains '<span', we just show it directly with a small delay.
+
+            if (lineObj.text.includes("<span")) {
+                await new Promise(r => setTimeout(r, lineObj.delay * 5));
+                lineDiv.innerHTML = lineObj.text;
+                terminal.scrollTop = terminal.scrollHeight;
+                return;
+            }
+
+            let i = 0;
+            return new Promise((resolve) => {
+                function type() {
+                    if (i < lineObj.text.length) {
+                        lineDiv.innerHTML += lineObj.text.charAt(i);
+                        i++;
+                        terminal.scrollTop = terminal.scrollHeight;
+                        setTimeout(type, lineObj.delay + (Math.random() * 20)); // Randomize typing speed slightly
+                    } else {
+                        setTimeout(resolve, 300); // Pause at end of line
+                    }
+                }
+                type();
+            });
+        }
+
+        async function startSequence() {
+            // Initial wait
+            await new Promise(r => setTimeout(r, 1000));
+
+            for (let line of storyLines) {
+                await typeWriter(line);
+            }
+
+            // Final sequence
+            await new Promise(r => setTimeout(r, 1000));
+            cursor.style.display = 'none'; // hide cursor when showing final glitch text
+            glitchContainer.style.display = 'block';
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        startSequence();
+    </script>
+</body>
+</html>
